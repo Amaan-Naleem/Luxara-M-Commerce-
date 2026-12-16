@@ -1,64 +1,96 @@
 <?xml version="1.0" encoding="utf-8"?>
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/cardCategory"
+    android:id="@+id/category_card"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="8dp"
-    android:clickable="true"
-    android:focusable="true"
-    android:foreground="?attr/selectableItemBackground"
-    app:cardBackgroundColor="#FFFFFF"
+    android:layout_margin="6dp"
     app:cardCornerRadius="20dp"
-    app:cardElevation="3dp"
-    app:cardPreventCornerOverlap="true"
-    app:cardUseCompatPadding="true"
-    app:rippleColor="#1A000000"
-    app:strokeColor="#F2EFEA"
-    app:strokeWidth="1dp">
+    app:strokeWidth="0dp">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="#E8F5E9"
-        android:paddingBottom="16dp"
-        >
+        android:layout_height="wrap_content">
 
-        <com.google.android.material.imageview.ShapeableImageView
+        <ImageView
             android:id="@+id/category_image"
             android:layout_width="0dp"
             android:layout_height="0dp"
-            android:adjustViewBounds="true"
+            android:background="@color/lx_surface_2"
             android:contentDescription="@string/category_image"
             android:scaleType="centerCrop"
-            app:layout_constraintDimensionRatio="H,3:4"
+            app:layout_constraintDimensionRatio="H,1:1.18"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:shapeAppearanceOverlay="@style/RoundedTopCorners"
-            tools:src="@tools:sample/avatars" />
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:background="@drawable/bg_lx_scrim_bottom"
+            app:layout_constraintBottom_toBottomOf="@id/category_image"
+            app:layout_constraintEnd_toEndOf="@id/category_image"
+            app:layout_constraintStart_toStartOf="@id/category_image"
+            app:layout_constraintTop_toTopOf="@id/category_image" />
+
+        <TextView
+            android:id="@+id/category_index"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="14dp"
+            android:background="@drawable/bg_lx_pill_glass"
+            android:fontFamily="@font/jakarta_bold"
+            android:paddingStart="9dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="9dp"
+            android:paddingBottom="4dp"
+            android:textColor="@color/lx_ink"
+            android:textSize="10sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
         <TextView
             android:id="@+id/categoy_name"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
-            android:layout_marginTop="14dp"
-            android:layout_marginEnd="16dp"
+            android:layout_marginEnd="8dp"
             android:ellipsize="end"
-            android:fontFamily="serif"
-            android:letterSpacing="0.04"
             android:maxLines="1"
+            android:textAppearance="@style/TextAppearance.Luxara.Headline"
+            android:textColor="@color/lx_white"
+            android:textSize="20sp"
+            app:layout_constraintBottom_toTopOf="@id/category_explore"
+            app:layout_constraintEnd_toStartOf="@id/category_arrow"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <TextView
+            android:id="@+id/category_explore"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginBottom="16dp"
+            android:fontFamily="@font/jakarta_semibold"
+            android:letterSpacing="0.12"
+            android:text="@string/lx_explore"
             android:textAllCaps="true"
-            android:textColor="#1A1A1A"
-            android:textSize="15sp"
-            android:textStyle="bold"
+            android:textColor="@color/lx_gold_light"
+            android:textSize="10sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <ImageView
+            android:id="@+id/category_arrow"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_marginEnd="14dp"
+            android:layout_marginBottom="14dp"
+            android:background="@drawable/bg_lx_circle_glass"
+            android:importantForAccessibility="no"
+            android:padding="8dp"
+            android:src="@drawable/lx_ic_arrow_forward"
+            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/category_image"
-            tools:text="Women's Outerwear" />
-
+            app:tint="@color/lx_ink" />
     </androidx.constraintlayout.widget.ConstraintLayout>
-
 </com.google.android.material.card.MaterialCardView>

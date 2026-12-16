@@ -1,81 +1,65 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
-
     <item android:title="@string/side_nav_browse">
         <menu>
             <group
                 android:id="@+id/side_nav_group_main"
                 android:checkableBehavior="single">
-
                 <item
                     android:id="@+id/side_nav_home"
-                    android:checkable="true"
-                    android:icon="@drawable/ic_home"
+                    android:icon="@drawable/lx_ic_home"
                     android:title="@string/sde_nav_home_title" />
-
                 <item
                     android:id="@+id/side_nav_categories"
-                    android:checkable="true"
-                    android:icon="@drawable/ic_categories"
-                    android:title="@string/side_nav_profile_title"
-                    android:visible="true" />
-
-                <item
-                    android:id="@+id/side_nav_wishlist"
-                    android:checkable="true"
-                    android:icon="@drawable/ic_wishlist"
-                    android:title="@string/side_nav_orders_title"
-                    android:visible="false" />
-
-                <item
-                    android:id="@+id/side_nav_cart"
-                    android:checkable="true"
-                    android:icon="@drawable/ic_cart"
-                    android:title="@string/side_nav_cart_title"
-                    android:visible="false" />
-
+                    android:icon="@drawable/lx_ic_grid"
+                    android:title="@string/side_nav_profile_title" />
                 <item
                     android:id="@+id/side_nav_offers"
-                    android:checkable="true"
-                    android:icon="@drawable/ic_offers"
-                    android:title="@string/side_nav_promotion_title"
+                    android:icon="@drawable/lx_ic_sparkle"
+                    android:title="@string/side_nav_promotion_title" />
+                <item
+                    android:id="@+id/side_nav_wishlist"
+                    android:icon="@drawable/lx_ic_heart"
+                    android:title="@string/side_nav_orders_title" />
+                <item
+                    android:id="@+id/side_nav_cart"
+                    android:icon="@drawable/lx_ic_bag"
+                    android:title="@string/side_nav_cart_title"
+                    android:visible="false" />
+                <item
+                    android:id="@+id/side_nav_orders"
+                    android:icon="@drawable/lx_ic_box"
+                    android:title="@string/lx_side_nav_orders"
                     android:visible="false" />
             </group>
         </menu>
     </item>
-
     <item android:title="@string/side_nav_account_settings">
         <menu>
-            <item
-                android:id="@+id/side_nav_settings"
-                android:checkable="true"
-                android:icon="@drawable/ic_settings"
-                android:title="@string/side_nav_setting_tltle"
-                android:visible="true" />
-
-            <item
-                android:id="@+id/side_nav_help"
-                android:checkable="true"
-                android:icon="@drawable/ic_help"
-                android:title="@string/side_nav_help_and_support_title"
-                android:visible="true" />
+            <group
+                android:id="@+id/side_nav_group_account"
+                android:checkableBehavior="none">
+                <item
+                    android:id="@+id/side_nav_settings"
+                    android:icon="@drawable/lx_ic_settings"
+                    android:title="@string/side_nav_setting_tltle" />
+                <item
+                    android:id="@+id/side_nav_help"
+                    android:icon="@drawable/lx_ic_help"
+                    android:title="@string/side_nav_help_and_support_title" />
+            </group>
         </menu>
     </item>
-
     <group android:id="@+id/side_nav_group_auth">
-
         <item
             android:id="@+id/side_nav_logout"
-            android:icon="@drawable/ic_logout"
+            android:icon="@drawable/lx_ic_logout"
             android:title="@string/side_nav_logout_title"
             android:visible="false" />
-
         <item
             android:id="@+id/side_nav_login"
-            android:icon="@drawable/ic_login"
+            android:icon="@drawable/lx_ic_user"
             android:title="@string/login_page"
             android:visible="true" />
-
     </group>
-
 </menu>

@@ -21,7 +21,7 @@ Built with Java · Firebase · PayHere
 
 Luxara is a native Android shopping app for a luxury fashion store. Users can browse products by category, pick a size and color, add items to a cart synced to the cloud, and check out with **PayHere** (Sri Lanka's payment gateway). Orders are written to **Cloud Firestore** once payment succeeds.
 
-The UI is dark and gold, with custom vector icons, gradient backgrounds, chip selectors for product attributes, and animated fragment transitions.
+The UI uses an ivory, noir and champagne-gold design system with Playfair Display + Plus Jakarta Sans (OFL), a custom line-icon set, editorial artwork, and motion throughout (shared-axis transitions, skeletons, parallax, animated vectors).
 
 ---
 
@@ -29,21 +29,18 @@ The UI is dark and gold, with custom vector icons, gradient backgrounds, chip se
 
 | Area | What it does |
 |---|---|
-| **Splash and onboarding** | Full-screen animated splash, then the main shell |
-| **Authentication** | Email/password sign up and sign in with Firebase Auth. User profile is stored in Firestore |
-| **Home** | "Top Selling Products" carousel loaded from Firestore |
-| **Categories** | Category grid, then a product listing filtered by `categoryId` and sorted by title |
-| **Product details** | Image slider with dot indicator, price, rating, description, and Size/Color chip pickers |
-| **Cart** | Per-user cart in Firestore (`users/{uid}/cart`) with quantity steppers and live totals |
-| **Checkout** | Shipping/billing address form, order summary with shipping cost, PayHere payment (LKR) |
-| **Orders** | Orders are saved to Firestore with status `PENDING` → `PAID`, and the cart is cleared after payment |
-| **Profile** | Live profile from Firestore, avatar loaded with Glide, editable display name |
-| **Navigation** | Bottom navigation plus a side drawer. Menu items change based on whether the user is logged in |
-| **Theming** | Light and dark themes (`values` / `values-night`) |
-
-> 🚧 **In progress:** Wishlist, Orders history, Offers & Promotions, Settings, and Messages screens have layouts but no logic yet. Firebase Storage (image uploads) is not wired up yet.
-
----
+| **Brand & splash** | Adaptive gold monogram icon (with themed/monochrome layer), animated vector splash (arch draws on, wordmark settles in), Android 12+ system splash colours |
+| **Authentication** | Firebase email/password sign in & sign up on an editorial cover screen, inline validation, password strength meter, password reset email, guest browsing |
+| **Home** | Greeting, search entry, auto-playing hero carousel with parallax, category bubbles, service promises, "Trending now" carousel, editorial promo, full collection grid, skeleton loading |
+| **Search** | Instant on-device search across titles/descriptions, recent searches, popular picks |
+| **Categories & listing** | Editorial category tiles (artwork fallback), listing with sort chips (price, rating), empty states |
+| **Product cards** | Rating, low-stock and top-rated badges, wishlist heart, quick-add bottom sheet (size, colour, quantity) with fly-to-bag animation |
+| **Product details** | Full-bleed gallery with worm indicator & counter, parallax + fading top bar, size pills / colour swatches, animated quantity stepper, delivery estimate, related products, sticky Add to bag / Buy now, share |
+| **Wishlist** | Saved on device, undo on remove |
+| **Bag** | Live Firestore cart, swipe-to-remove with undo, animated totals, delivery fee, live badge on toolbar and bottom navigation |
+| **Checkout** | Step indicator, validated contact/shipping/billing forms, delivery & PayHere payment cards, itemised summary, PayHere (LKR, sandbox) using the shopper's details |
+| **Orders & tracking** | Order confirmation screen, order history with filters, tracking screen with 4-step tracker, timeline, items, address and payment summary |
+| **Account** | Profile card, stats, inline name editing, settings (clear search history / wishlist), collections |
 
 ## Tech Stack
 

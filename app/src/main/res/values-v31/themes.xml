@@ -1,0 +1,9 @@
+<resources>
+    <style name="Theme.Luxara.Splash" parent="Theme.Luxara">
+        <item name="android:windowBackground">@color/lx_noir</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowSplashScreenBackground">@color/lx_noir</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/lx_noir</item>
+    </style>
+</resources>

@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/product_card_root"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="6dp"
+    android:background="@drawable/bg_lx_ripple_rect"
+    android:clickable="true"
+    android:focusable="true"
+    android:paddingBottom="8dp">
+
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/product_card_image"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@color/lx_surface_2"
+        android:contentDescription="@string/product_image_desc"
+        android:scaleType="centerCrop"
+        app:layout_constraintDimensionRatio="H,4:5"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:shapeAppearanceOverlay="@style/ShapeAppearance.Luxara.Image" />
+
+    <TextView
+        android:id="@+id/product_card_badge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="10dp"
+        android:background="@drawable/bg_lx_badge"
+        android:fontFamily="@font/jakarta_bold"
+        android:letterSpacing="0.08"
+        android:paddingStart="8dp"
+        android:paddingTop="4dp"
+        android:paddingEnd="8dp"
+        android:paddingBottom="4dp"
+        android:text="NEW"
+        android:textColor="@color/lx_white"
+        android:textSize="9.5sp"
+        android:visibility="gone"
+        app:layout_constraintStart_toStartOf="@id/product_card_image"
+        app:layout_constraintTop_toTopOf="@id/product_card_image" />
+
+    <FrameLayout
+        android:id="@+id/product_card_wish"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:layout_margin="8dp"
+        android:background="@drawable/bg_lx_circle_glass"
+        android:contentDescription="@string/lx_cd_wishlist"
+        android:foreground="@drawable/bg_lx_ripple_circle"
+        app:layout_constraintEnd_toEndOf="@id/product_card_image"
+        app:layout_constraintTop_toTopOf="@id/product_card_image">
+
+        <ImageView
+            android:id="@+id/product_card_wish_icon"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:layout_gravity="center"
+            android:importantForAccessibility="no"
+            android:src="@drawable/lx_ic_heart"
+            app:tint="@color/lx_ink" />
+    </FrameLayout>
+
+    <FrameLayout
+        android:id="@+id/product_card_add"
+        android:layout_width="38dp"
+        android:layout_height="38dp"
+        android:layout_margin="10dp"
+        android:background="@drawable/bg_lx_circle_ink"
+        android:contentDescription="@string/lx_cd_quick_add"
+        android:elevation="2dp"
+        android:foreground="@drawable/bg_lx_ripple_circle"
+        app:layout_constraintBottom_toBottomOf="@id/product_card_image"
+        app:layout_constraintEnd_toEndOf="@id/product_card_image">
+
+        <ImageView
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:layout_gravity="center"
+            android:importantForAccessibility="no"
+            android:src="@drawable/lx_ic_plus"
+            app:tint="@color/lx_white" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:id="@+id/product_card_rating_row"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="2dp"
+        android:layout_marginTop="10dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/product_card_image">
+
+        <ImageView
+            android:id="@+id/product_card_star"
+            android:layout_width="12dp"
+            android:layout_height="12dp"
+            android:layout_marginEnd="4dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/lx_ic_star"
+            app:tint="@color/lx_gold" />
+
+        <TextView
+            android:id="@+id/product_card_rating"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:fontFamily="@font/jakarta_semibold"
+            android:text="4.8"
+            android:textColor="@color/lx_ink_2"
+            android:textSize="11.5sp" />
+
+        <TextView
+            android:id="@+id/product_card_stock"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:fontFamily="@font/jakarta_semibold"
+            android:maxLines="1"
+            android:text="Only 3 left"
+            android:textColor="@color/lx_warning"
+            android:textSize="11sp"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/product_card_title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="2dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginEnd="2dp"
+        android:ellipsize="end"
+        android:fontFamily="@font/jakarta_medium"
+        android:maxLines="2"
+        android:minLines="2"
+        android:text="Cashmere Blend Oversized Coat"
+        android:textColor="@color/lx_ink"
+        android:textSize="13.5sp"
+        android:lineSpacingExtra="1sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/product_card_rating_row"
+        app:layout_goneMarginTop="10dp" />
+
+    <TextView
+        android:id="@+id/product_card_price"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="2dp"
+        android:layout_marginTop="6dp"
+        android:text="LKR 24,500"
+        android:textAppearance="@style/TextAppearance.Luxara.Price"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/product_card_title" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

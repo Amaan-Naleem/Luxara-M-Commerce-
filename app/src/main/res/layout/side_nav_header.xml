@@ -1,76 +1,104 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/side_nav_header_root"
     android:layout_width="match_parent"
-    android:layout_height="200dp"
-    android:orientation="vertical"
-    android:padding="24dp"
-    android:paddingBottom="20dp"
-    android:gravity="bottom"
-    android:background="@drawable/nav_header_background">
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_lx_noir_gradient"
+    android:paddingStart="24dp"
+    android:paddingTop="56dp"
+    android:paddingEnd="24dp"
+    android:paddingBottom="26dp">
 
-    <FrameLayout
-        android:layout_width="72dp"
-        android:layout_height="72dp"
-        android:layout_marginBottom="14dp">
+    <ImageView
+        android:id="@+id/header_mark"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:alpha="0.12"
+        android:importantForAccessibility="no"
+        android:scaleX="3.4"
+        android:scaleY="3.4"
+        android:src="@drawable/lx_mark_gold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
-        <ImageView
-            android:id="@+id/header_profile_pic"
-            android:layout_width="72dp"
-            android:layout_height="72dp"
-            android:src="@drawable/ic_default_avatar"
-            android:scaleType="centerCrop"
-            android:background="@drawable/circle_profile_border"
-            android:clipToOutline="true"
-            android:elevation="2dp"
-            android:contentDescription="Profile Picture" />
+    <TextView
+        android:id="@+id/header_brand"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/lx_brand"
+        android:textAppearance="@style/TextAppearance.Luxara.Wordmark"
+        android:textColor="@color/lx_on_noir"
+        android:textSize="15sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
-    </FrameLayout>
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/header_profile_pic"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:layout_marginTop="26dp"
+        android:background="@color/lx_noir_2"
+        android:contentDescription="@string/profile_picture_desc"
+        android:padding="2dp"
+        android:scaleType="centerCrop"
+        android:src="@drawable/ic_default_avatar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/header_brand"
+        app:shapeAppearanceOverlay="@style/CircleAppearance"
+        app:strokeColor="@color/lx_gold"
+        app:strokeWidth="2dp" />
 
     <TextView
         android:id="@+id/header_user_name"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:text="Alexandra Monroe"
-        android:textColor="@color/color_text_primary"
-        android:textSize="18sp"
-        android:textStyle="bold"
-        android:fontFamily="sans-serif-medium"
-        android:letterSpacing="0.02"
-        android:layout_marginBottom="2dp" />
+        android:layout_marginStart="14dp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:text="Guest User"
+        android:textAppearance="@style/TextAppearance.Luxara.Headline"
+        android:textColor="@color/lx_on_noir"
+        android:textSize="20sp"
+        app:layout_constraintBottom_toTopOf="@id/header_user_email"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/header_profile_pic"
+        app:layout_constraintTop_toTopOf="@id/header_profile_pic"
+        app:layout_constraintVertical_chainStyle="packed" />
 
     <TextView
         android:id="@+id/header_user_email"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="14dp"
+        android:layout_marginTop="2dp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:text="Sign in to your account"
+        android:textColor="@color/lx_on_noir_muted"
+        android:textSize="12.5sp"
+        app:layout_constraintBottom_toBottomOf="@id/header_profile_pic"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/header_profile_pic"
+        app:layout_constraintTop_toBottomOf="@id/header_user_name" />
+
+    <TextView
+        android:id="@+id/tv_membership_badge"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="alexandra@luxara.com"
-        android:textColor="@color/color_text_secondary"
-        android:textSize="13sp"
-        android:fontFamily="sans-serif"
-        android:letterSpacing="0.01" />
+        android:layout_marginTop="18dp"
+        android:background="@drawable/bg_lx_pill_outline"
+        android:drawablePadding="6dp"
+        android:fontFamily="@font/jakarta_bold"
+        android:letterSpacing="0.16"
+        android:paddingStart="12dp"
+        android:paddingTop="6dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="6dp"
+        android:text="@string/lx_member"
+        android:textColor="@color/lx_gold_light"
+        android:textSize="9.5sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/header_profile_pic" />
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:layout_marginTop="16dp"
-        android:gravity="start">
-
-        <TextView
-            android:id="@+id/tv_membership_badge"
-            android:layout_width="wrap_content"
-            android:layout_height="match_parent"
-            android:background="@drawable/badge_background"
-            android:fontFamily="sans-serif-black"
-            android:letterSpacing="0.1"
-            android:paddingStart="12dp"
-            android:paddingTop="6dp"
-            android:paddingEnd="12dp"
-            android:paddingBottom="6dp"
-            android:text="@string/side_nav_luxe_member"
-            android:textColor="@color/color_gold_accent"
-            android:textSize="10sp" />
-
-    </LinearLayout>
-
-</LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

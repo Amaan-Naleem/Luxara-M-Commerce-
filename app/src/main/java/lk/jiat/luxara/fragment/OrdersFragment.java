@@ -1,66 +1,184 @@
 package lk.jiat.luxara.fragment;
 
 import android.os.Bundle;
-
-import androidx.fragment.app.Fragment;
-
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
-import lk.jiat.luxara.R;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.LinearLayoutManager;
 
-/**
- * A simple {@link Fragment} subclass.
- * Use the {@link OrdersFragment#newInstance} factory method to
- * create an instance of this fragment.
- */
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.FirebaseFirestore;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+
+import lk.jiat.luxara.R;
+import lk.jiat.luxara.activity.MainActivity;
+import lk.jiat.luxara.adapter.OrderAdapter;
+import lk.jiat.luxara.databinding.FragmentOrdersBinding;
+import lk.jiat.luxara.model.Order;
+import lk.jiat.luxara.model.Product;
+import lk.jiat.luxara.util.AnimUtils;
+import lk.jiat.luxara.util.Format;
+import lk.jiat.luxara.util.Nav;
+import lk.jiat.luxara.util.OrderStatus;
+import lk.jiat.luxara.util.ProductActions;
+import lk.jiat.luxara.util.ProductRepository;
+import lk.jiat.luxara.util.SystemInsets;
+
+// Order history for the signed-in shopper (reads the existing "orders" collection).
 public class OrdersFragment extends Fragment {
 
-    // TODO: Rename parameter arguments, choose names that match
-    // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-    private static final String ARG_PARAM1 = "param1";
-    private static final String ARG_PARAM2 = "param2";
-
-    // TODO: Rename and change types of parameters
-    private String mParam1;
-    private String mParam2;
+    private FragmentOrdersBinding binding;
+    private OrderAdapter adapter;
+    private final List<Order> all = new ArrayList<>();
+    private Map<String, Product> productMap;
 
     public OrdersFragment() {
         // Required empty public constructor
     }
 
-    /**
-     * Use this factory method to create a new instance of
-     * this fragment using the provided parameters.
-     *
-     * @param param1 Parameter 1.
-     * @param param2 Parameter 2.
-     * @return A new instance of fragment OrdersFragment.
-     */
-    // TODO: Rename and change types and number of parameters
-    public static OrdersFragment newInstance(String param1, String param2) {
-        OrdersFragment fragment = new OrdersFragment();
-        Bundle args = new Bundle();
-        args.putString(ARG_PARAM1, param1);
-        args.putString(ARG_PARAM2, param2);
-        fragment.setArguments(args);
-        return fragment;
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
+                             Bundle savedInstanceState) {
+        binding = FragmentOrdersBinding.inflate(inflater, container, false);
+        return binding.getRoot();
     }
 
     @Override
-    public void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        if (getArguments() != null) {
-            mParam1 = getArguments().getString(ARG_PARAM1);
-            mParam2 = getArguments().getString(ARG_PARAM2);
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        SystemInsets.padTop(binding.ordersRoot);
+        SystemInsets.padBottom(binding.ordersRecycler);
+
+        binding.ordersHeader.headerTitle.setText(R.string.lx_my_orders);
+        binding.ordersHeader.headerBack.setOnClickListener(v -> Nav.back(this));
+
+        adapter = new OrderAdapter(order -> {
+            Bundle args = new Bundle();
+            args.putString(OrderDetailsFragment.ARG_ORDER_ID, order.getOrderId());
+            OrderDetailsFragment f = new OrderDetailsFragment();
+            f.setArguments(args);
+            Nav.push(this, f);
+        });
+        binding.ordersRecycler.setLayoutManager(new LinearLayoutManager(getContext()));
+        binding.ordersRecycler.setAdapter(adapter);
+        binding.ordersFilter.setOnCheckedStateChangeListener((g, ids) -> applyFilter());
+
+        load();
+    }
+
+    private void load() {
+        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+        if (user == null) {
+            binding.ordersLoading.setVisibility(View.GONE);
+            showEmpty(false);
+            return;
+        }
+        FirebaseFirestore.getInstance().collection("orders")
+                .whereEqualTo("userId", user.getUid())
+                .get()
+                .addOnSuccessListener(qs -> {
+                    if (binding == null) return;
+                    all.clear();
+                    all.addAll(qs.toObjects(Order.class));
+                    // Newest first (sorted on device to avoid needing a composite index).
+                    Collections.sort(all, (a, b) -> {
+                        long ta = a.getOrderDate() == null ? 0 : a.getOrderDate().toDate().getTime();
+                        long tb = b.getOrderDate() == null ? 0 : b.getOrderDate().toDate().getTime();
+                        return Long.compare(tb, ta);
+                    });
+                    List<String> ids = new ArrayList<>();
+                    for (Order o : all) {
+                        if (o.getOrderItems() == null) continue;
+                        for (Order.OrderItem it : o.getOrderItems()) {
+                            if (it.getProductId() != null && !ids.contains(it.getProductId())) ids.add(it.getProductId());
+                        }
+                    }
+                    ProductRepository.byIds(ids, new ProductRepository.Callback<Map<String, Product>>() {
+                        @Override
+                        public void onResult(Map<String, Product> data) {
+                            productMap = data;
+                            if (binding == null) return;
+                            binding.ordersLoading.setVisibility(View.GONE);
+                            applyFilter();
+                        }
+
+                        @Override
+                        public void onError(Exception e) {
+                            onResult(new java.util.HashMap<>());
+                        }
+                    });
+                })
+                .addOnFailureListener(e -> {
+                    if (binding == null) return;
+                    binding.ordersLoading.setVisibility(View.GONE);
+                    showEmpty(true);
+                });
+    }
+
+    private void applyFilter() {
+        if (binding == null) return;
+        int checked = binding.ordersFilter.getCheckedChipId();
+        List<Order> list = new ArrayList<>();
+        for (Order o : all) {
+            if (checked == R.id.orders_filter_active && !OrderStatus.isActive(o.getStatus())) continue;
+            if (checked == R.id.orders_filter_done && OrderStatus.stage(o.getStatus()) != OrderStatus.DELIVERED) continue;
+            list.add(o);
+        }
+        binding.ordersHeader.headerSubtitle.setVisibility(View.VISIBLE);
+        binding.ordersHeader.headerSubtitle.setText(all.size() == 1 ? "1 order" : all.size() + " orders");
+        adapter.submit(list, productMap);
+        if (all.isEmpty()) {
+            showEmpty(false);
+        } else {
+            binding.ordersEmptyScroll.setVisibility(list.isEmpty() ? View.VISIBLE : View.GONE);
+            if (list.isEmpty()) {
+                binding.ordersEmpty.emptyIcon.setImageResource(R.drawable.lx_ic_box);
+                binding.ordersEmpty.emptyTitle.setText(R.string.lx_orders_filter_empty);
+                binding.ordersEmpty.emptyBody.setText("");
+                binding.ordersEmpty.emptyAction.setVisibility(View.GONE);
+            }
         }
     }
 
+    private void showEmpty(boolean error) {
+        binding.ordersFilterScroll.setVisibility(View.GONE);
+        binding.ordersEmptyScroll.setVisibility(View.VISIBLE);
+        binding.ordersEmpty.emptyIcon.setImageResource(error ? R.drawable.lx_ic_returns : R.drawable.lx_ic_box);
+        binding.ordersEmpty.emptyTitle.setText(error ? R.string.lx_load_error_title : R.string.lx_orders_empty_title);
+        binding.ordersEmpty.emptyBody.setText(error ? R.string.lx_load_error : R.string.lx_orders_empty_body);
+        binding.ordersEmpty.emptyAction.setVisibility(View.VISIBLE);
+        binding.ordersEmpty.emptyAction.setText(error ? R.string.lx_retry : R.string.lx_start_shopping);
+        binding.ordersEmpty.emptyAction.setOnClickListener(v -> {
+            if (error) {
+                binding.ordersEmptyScroll.setVisibility(View.GONE);
+                binding.ordersFilterScroll.setVisibility(View.VISIBLE);
+                binding.ordersLoading.setVisibility(View.VISIBLE);
+                load();
+            } else if (getActivity() instanceof MainActivity) {
+                ((MainActivity) getActivity()).resetToTab(R.id.bottom_nav_categories);
+            }
+        });
+        AnimUtils.reveal(binding.ordersEmpty.getRoot(), 0);
+    }
+
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_orders, container, false);
+    public void onResume() {
+        super.onResume();
+        ProductActions.chrome(this, false, false);
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        binding = null;
     }
 }

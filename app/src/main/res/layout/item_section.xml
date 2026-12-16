@@ -3,25 +3,71 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:paddingTop="10dp"
-    >
-    <TextView
-        android:id="@+id/item_section_title"
+    android:paddingTop="@dimen/lx_section_gap">
+
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
-        android:layout_marginBottom="8dp"
-        android:text="Top Selling"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        />
+        android:layout_marginBottom="12dp"
+        android:gravity="bottom"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/lx_gutter"
+        android:paddingEnd="12dp">
 
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/item_section_container"
-        android:layout_height="wrap_content"
+            <TextView
+                android:id="@+id/item_section_overline"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:textAppearance="@style/TextAppearance.Luxara.Overline"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/item_section_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/lx_trending_now"
+                android:textAppearance="@style/TextAppearance.Luxara.Headline"
+                android:textSize="22sp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/item_section_action"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_lx_ripple_rect"
+            android:drawablePadding="2dp"
+            android:fontFamily="@font/jakarta_semibold"
+            android:padding="8dp"
+            android:text="@string/lx_see_all"
+            android:textColor="@color/lx_ink_2"
+            android:textSize="13sp"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <FrameLayout
         android:layout_width="match_parent"
-        android:paddingStart="8dp"
-        android:paddingEnd="8dp"
-        />
+        android:layout_height="wrap_content">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/item_section_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipToPadding="false"
+            android:nestedScrollingEnabled="false"
+            android:orientation="horizontal"
+            android:overScrollMode="never"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp" />
+
+        <include
+            android:id="@+id/item_section_skeleton"
+            layout="@layout/view_skeleton_row" />
+    </FrameLayout>
 </LinearLayout>

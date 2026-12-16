@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="160dp" android:height="160dp"
+            android:viewportWidth="108" android:viewportHeight="108">
+            <path
+                android:name="arch"
+                android:pathData="M35,80L35,45A19,19 0,0 1,73,45L73,80"
+                android:strokeWidth="1.7"
+                android:strokeLineCap="round"
+                android:trimPathEnd="0"
+                android:fillColor="#00000000">
+                <aapt:attr name="android:strokeColor">
+                    <gradient android:type="linear" android:startX="36" android:startY="30" android:endX="72" android:endY="80">
+                        <item android:offset="0" android:color="#FFF1DDAE" />
+                        <item android:offset="0.5" android:color="#FFC99B58" />
+                        <item android:offset="1" android:color="#FFE6C686" />
+                    </gradient>
+                </aapt:attr>
+            </path>
+            <group android:name="letter_group" android:pivotX="54" android:pivotY="54" android:translateY="6">
+                <path
+                    android:name="letter"
+                    android:pathData="M47,38L52.6,38L52.6,67.8L47,67.8ZM43.4,38L56.2,38L56.2,39.5L43.4,39.5ZM43.4,67.8L66,67.8L66,70L43.4,70ZM64.4,62L66,60.6L66,67.8L64.4,67.8ZM61,44.2L63.6,46.8L61,49.4L58.4,46.8Z"
+                    android:fillAlpha="0">
+                    <aapt:attr name="android:fillColor">
+                    <gradient android:type="linear" android:startX="36" android:startY="30" android:endX="72" android:endY="80">
+                        <item android:offset="0" android:color="#FFF1DDAE" />
+                        <item android:offset="0.5" android:color="#FFC99B58" />
+                        <item android:offset="1" android:color="#FFE6C686" />
+                    </gradient>
+                </aapt:attr>
+                </path>
+            </group>
+        </vector>
+    </aapt:attr>
+    <target android:name="arch">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="1100"
+                android:interpolator="@android:interpolator/fast_out_slow_in"
+                android:propertyName="trimPathEnd"
+                android:valueFrom="0"
+                android:valueTo="1"
+                android:valueType="floatType" />
+        </aapt:attr>
+    </target>
+    <target android:name="letter">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="700"
+                android:startOffset="500"
+                android:interpolator="@android:interpolator/fast_out_slow_in"
+                android:propertyName="fillAlpha"
+                android:valueFrom="0"
+                android:valueTo="1"
+                android:valueType="floatType" />
+        </aapt:attr>
+    </target>
+    <target android:name="letter_group">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="800"
+                android:startOffset="500"
+                android:interpolator="@android:interpolator/fast_out_slow_in"
+                android:propertyName="translateY"
+                android:valueFrom="6"
+                android:valueTo="0"
+                android:valueType="floatType" />
+        </aapt:attr>
+    </target>
+</animated-vector>

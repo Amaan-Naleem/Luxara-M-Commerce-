@@ -5,111 +5,139 @@
     android:id="@+id/drawerLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/lx_bg"
     tools:context=".activity.MainActivity">
-    <!--boittom naviation starts  here-->
+
     <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/main_content"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="#FFFFFF">
+        android:layout_height="match_parent">
 
-
-        <!--        search bar section box  codes  start here-->
-        <com.google.android.material.appbar.MaterialToolbar
-            android:id="@+id/toolbar"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="#FFFFFF"
-            android:paddingTop="32dp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:navigationIcon="@drawable/menu">
-
-
-            <EditText
-                android:id="@+id/text_iput_search"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:layout_marginStart="16dp"
-                android:layout_marginTop="8dp"
-                android:layout_marginEnd="16dp"
-                android:layout_marginBottom="8dp"
-                android:background="@drawable/search_bg"
-                android:drawableStart="@drawable/ic_search"
-                android:drawablePadding="10dp"
-                android:hint="@string/search_hint"
-                android:importantForAutofill="no"
-                android:inputType="text"
-                android:paddingStart="16dp"
-                android:paddingEnd="16dp"
-                android:textSize="14sp" />
-        </com.google.android.material.appbar.MaterialToolbar>
-        <!--        search bar section box  codes  ends here-->
-
-        <!--        this is middle start  box  -->
-        <androidx.fragment.app.FragmentContainerView
+        <FrameLayout
             android:id="@+id/fragment_container"
             android:layout_width="0dp"
             android:layout_height="0dp"
-            android:background="#FFFFFF"
             app:layout_constraintBottom_toTopOf="@id/bottom_navigation_view"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/toolbar" />
-        <!--        this is middle start  box  -->
+            app:layout_constraintTop_toBottomOf="@id/app_bar" />
 
+        <LinearLayout
+            android:id="@+id/app_bar"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:background="@color/lx_bg"
+            android:orientation="vertical"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
 
-        <!--        bottom navugation  code start here -->
+            <com.google.android.material.appbar.MaterialToolbar
+                android:id="@+id/toolbar"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/lx_header_height"
+                android:background="@color/lx_bg"
+                android:paddingEnd="8dp"
+                app:contentInsetStartWithNavigation="0dp"
+                app:navigationContentDescription="@string/lx_cd_menu"
+                app:navigationIcon="@drawable/lx_ic_menu"
+                app:navigationIconTint="@color/lx_ink"
+                app:title="">
+
+                <TextView
+                    android:id="@+id/toolbar_wordmark"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:text="@string/lx_brand"
+                    android:textAppearance="@style/TextAppearance.Luxara.Wordmark" />
+
+                <FrameLayout
+                    android:id="@+id/toolbar_bag"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:layout_gravity="end|center_vertical"
+                    android:background="@drawable/bg_lx_ripple_circle"
+                    android:contentDescription="@string/lx_cd_bag">
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_gravity="center"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/lx_ic_bag"
+                        app:tint="@color/lx_ink" />
+
+                    <TextView
+                        android:id="@+id/toolbar_bag_count"
+                        android:layout_width="wrap_content"
+                        android:layout_height="18dp"
+                        android:layout_gravity="top|end"
+                        android:layout_marginTop="5dp"
+                        android:layout_marginEnd="4dp"
+                        android:background="@drawable/bg_lx_badge_count"
+                        android:fontFamily="@font/jakarta_bold"
+                        android:gravity="center"
+                        android:minWidth="18dp"
+                        android:paddingStart="4dp"
+                        android:paddingEnd="4dp"
+                        android:text="0"
+                        android:textColor="@color/lx_white"
+                        android:textSize="9.5sp"
+                        android:visibility="gone" />
+                </FrameLayout>
+
+                <FrameLayout
+                    android:id="@+id/toolbar_search"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:layout_gravity="end|center_vertical"
+                    android:background="@drawable/bg_lx_ripple_circle"
+                    android:contentDescription="@string/lx_cd_search">
+
+                    <ImageView
+                        android:layout_width="23dp"
+                        android:layout_height="23dp"
+                        android:layout_gravity="center"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/lx_ic_search"
+                        app:tint="@color/lx_ink" />
+                </FrameLayout>
+            </com.google.android.material.appbar.MaterialToolbar>
+        </LinearLayout>
+
         <com.google.android.material.bottomnavigation.BottomNavigationView
             android:id="@+id/bottom_navigation_view"
-            android:layout_width="match_parent"
+            style="@style/Widget.Luxara.BottomNav"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            app:itemIconTint="@drawable/nav_custom_icon"
+            android:background="@drawable/bg_lx_bottom_bar"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:menu="@menu/bottom_navigation_menu" />
-        <!--        bottom navugation  code start here -->
-
 
     </androidx.constraintlayout.widget.ConstraintLayout>
-    <!--boittom naviation ends  here-->
-
 
     <com.google.android.material.navigation.NavigationView
         android:id="@+id/side_navigation_view"
-        android:layout_width="280dp"
+        android:layout_width="wrap_content"
         android:layout_height="match_parent"
         android:layout_gravity="start"
-        android:background="@color/md_theme_surface"
-        android:elevation="16dp"
-        app:dividerInsetEnd="16dp"
-
-
-        app:dividerInsetStart="16dp"
+        android:background="@color/lx_bg"
+        app:drawerLayoutCornerSize="28dp"
         app:headerLayout="@layout/side_nav_header"
-        app:itemHorizontalPadding="16dp"
-
-
-        app:itemIconPadding="20dp"
-        app:itemIconSize="24dp"
-        app:itemIconTint="@drawable/nav_custom_icon"
-
-
-        app:itemShapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Full"
-        app:itemShapeFillColor="@color/md_theme_secondaryContainer"
-
-
-        app:itemShapeInsetBottom="4dp"
-        app:itemShapeInsetEnd="8dp"
-        app:itemShapeInsetStart="8dp"
-        app:itemShapeInsetTop="4dp"
-        app:itemTextAppearance="@style/TextAppearance.Material3.LabelLarge"
-        app:itemTextColor="@drawable/nav_custom_icon"
-
-
-        app:itemVerticalPadding="6dp"
+        app:itemIconPadding="16dp"
+        app:itemIconSize="22dp"
+        app:itemIconTint="@color/lx_sel_nav_item"
+        app:itemShapeFillColor="@color/lx_gold_soft"
+        app:itemShapeInsetEnd="14dp"
+        app:itemShapeInsetStart="14dp"
+        app:itemTextAppearance="@style/TextAppearance.Luxara.Label"
+        app:itemTextColor="@color/lx_sel_nav_item"
+        app:itemVerticalPadding="14dp"
         app:menu="@menu/side_nav_menu"
+        app:subheaderColor="@color/lx_muted"
+        app:subheaderTextAppearance="@style/TextAppearance.Luxara.Overline" />
 
-        app:subheaderTextAppearance="@style/TextAppearance.Material3.LabelSmall" />
 </androidx.drawerlayout.widget.DrawerLayout>

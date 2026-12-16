@@ -1,14 +1,91 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/listing_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/lx_bg"
+    android:orientation="vertical"
     tools:context=".fragment.ListingFragment">
 
-  <androidx.recyclerview.widget.RecyclerView
-      android:id="@+id/recycler_view_lkistening"
-      android:layout_width="match_parent"
-      android:layout_height="match_parent"
-      android:padding="8dp"/>
+    <include
+        android:id="@+id/listing_header"
+        layout="@layout/view_page_header" />
 
-</FrameLayout>
+    <HorizontalScrollView
+        android:id="@+id/listing_sort_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:overScrollMode="never"
+        android:scrollbars="none">
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/listing_sort"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingStart="@dimen/lx_gutter"
+            android:paddingEnd="@dimen/lx_gutter"
+            android:paddingBottom="10dp"
+            app:chipSpacingHorizontal="8dp"
+            app:selectionRequired="true"
+            app:singleLine="true"
+            app:singleSelection="true">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/sort_recommended"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="@string/lx_sort_recommended" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/sort_price_low"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/lx_sort_price_low" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/sort_price_high"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/lx_sort_price_high" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/sort_rating"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/lx_sort_rating" />
+        </com.google.android.material.chip.ChipGroup>
+    </HorizontalScrollView>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerView_lkistening"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:overScrollMode="never"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:paddingBottom="24dp" />
+
+        <include
+            android:id="@+id/listing_skeleton"
+            layout="@layout/view_skeleton_grid" />
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/listing_empty_scroll"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone">
+
+            <include
+                android:id="@+id/listing_empty"
+                layout="@layout/view_empty_state" />
+        </androidx.core.widget.NestedScrollView>
+    </FrameLayout>
+</LinearLayout>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/lx_bg"
+    android:gravity="center_vertical"
+    android:minHeight="@dimen/lx_header_height"
+    android:orientation="horizontal"
+    android:paddingStart="12dp"
+    android:paddingEnd="12dp">
+
+    <ImageView
+        android:id="@+id/header_back"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:background="@drawable/bg_lx_ripple_circle"
+        android:contentDescription="@string/lx_cd_back"
+        android:padding="10dp"
+        android:src="@drawable/lx_ic_arrow_back"
+        app:tint="@color/lx_ink" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="6dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/header_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textAppearance="@style/TextAppearance.Luxara.Title" />
+
+        <TextView
+            android:id="@+id/header_subtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textAppearance="@style/TextAppearance.Luxara.BodySmall"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <ImageView
+        android:id="@+id/header_action"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:background="@drawable/bg_lx_ripple_circle"
+        android:padding="10dp"
+        android:visibility="gone"
+        app:tint="@color/lx_ink" />
+</LinearLayout>

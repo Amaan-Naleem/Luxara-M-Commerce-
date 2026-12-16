@@ -16,13 +16,18 @@
         android:theme="@style/Theme.Luxara">
         <activity
             android:name=".activity.SignUpActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:theme="@style/Theme.Luxara.Auth"
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".activity.SignInActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:theme="@style/Theme.Luxara.Auth"
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".activity.SplashActivity"
-            android:exported="true">
+            android:exported="true"
+            android:theme="@style/Theme.Luxara.Splash">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -32,7 +37,8 @@
         <activity
             android:name=".activity.MainActivity"
             android:exported="true"
-            android:theme="@style/Theme.Luxara.FullScreen">
+            android:theme="@style/Theme.Luxara"
+            android:windowSoftInputMode="adjustResize">
         </activity>
     </application>
 

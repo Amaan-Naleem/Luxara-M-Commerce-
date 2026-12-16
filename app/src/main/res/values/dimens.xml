@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="lx_gutter">20dp</dimen>
+    <dimen name="lx_gutter_small">12dp</dimen>
+    <dimen name="lx_radius">18dp</dimen>
+    <dimen name="lx_radius_small">12dp</dimen>
+    <dimen name="lx_card_width">164dp</dimen>
+    <dimen name="lx_icon_button">44dp</dimen>
+    <dimen name="lx_header_height">64dp</dimen>
+    <dimen name="lx_section_gap">28dp</dimen>
+</resources>

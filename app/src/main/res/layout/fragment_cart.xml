@@ -1,84 +1,121 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FDFAF6"
-    android:orientation="vertical"
+    android:background="@color/lx_bg"
     tools:context=".fragment.CartFragment">
 
-    <TextView
+    <LinearLayout
+        android:id="@+id/cart_cart_items"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:fontFamily="serif"
-        android:letterSpacing="0.04"
-        android:paddingStart="20dp"
-        android:paddingTop="18dp"
-        android:paddingEnd="20dp"
-        android:paddingBottom="6dp"
-        android:text="My Cart"
-        android:textColor="#1A1A1A"
-        android:textSize="26sp"
-        android:textStyle="bold"
-        tools:ignore="HardcodedText" />
-
-    <FrameLayout
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1">
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/cartRecycler"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:clipToPadding="false"
-            android:padding="10dp" />
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:visibility="gone">
 
         <LinearLayout
-            android:id="@+id/cartEmpty"
-            android:layout_width="wrap_content"
+            android:id="@+id/cart_header"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:gravity="center"
             android:orientation="vertical"
-            android:visibility="gone">
+            android:paddingStart="@dimen/lx_gutter"
+            android:paddingTop="4dp"
+            android:paddingEnd="@dimen/lx_gutter"
+            android:paddingBottom="8dp">
 
-            <ImageView
-                android:layout_width="72dp"
-                android:layout_height="72dp"
-                android:alpha="0.35"
-                android:contentDescription="@null"
-                android:src="@drawable/ic_shopping_bag"
-                app:tint="#1A1A1A" />
+            <TextView
+                android:id="@+id/cart_count"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/TextAppearance.Luxara.Overline" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:fontFamily="serif"
-                android:text="Your cart is empty"
-                android:textColor="#9E9189"
-                android:textSize="16sp"
-                tools:ignore="HardcodedText" />
+                android:layout_marginTop="4dp"
+                android:text="@string/lx_my_bag"
+                android:textAppearance="@style/TextAppearance.Luxara.Display" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="@string/lx_swipe_hint"
+                android:textAppearance="@style/TextAppearance.Luxara.BodySmall" />
         </LinearLayout>
-    </FrameLayout>
 
-    <com.google.android.material.card.MaterialCardView
-        android:id="@+id/cart_cart_items"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:visibility="gone"
-        app:cardBackgroundColor="#FFFFFF"
-        app:cardCornerRadius="20dp"
-        app:cardElevation="6dp"
-        tools:visibility="visible">
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/cartRecycler"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipToPadding="false"
+            android:overScrollMode="never"
+            android:paddingTop="4dp"
+            android:paddingBottom="12dp" />
 
+        <!-- Summary panel -->
         <LinearLayout
+            android:id="@+id/cart_summary"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:background="@drawable/bg_lx_bottom_bar"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:paddingStart="@dimen/lx_gutter"
+            android:paddingTop="16dp"
+            android:paddingEnd="@dimen/lx_gutter"
+            android:paddingBottom="14dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/lx_subtotal"
+                    android:textAppearance="@style/TextAppearance.Luxara.Body" />
+
+                <TextView
+                    android:id="@+id/cart_subtotal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/jakarta_semibold"
+                    android:textColor="@color/lx_ink"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/lx_delivery"
+                    android:textAppearance="@style/TextAppearance.Luxara.Body" />
+
+                <TextView
+                    android:id="@+id/cart_delivery"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/jakarta_semibold"
+                    android:textColor="@color/lx_ink"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="12dp"
+                android:background="@color/lx_line" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -86,42 +123,86 @@
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
-                <TextView
+                <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:fontFamily="serif"
-                    android:text="Total Amount"
-                    android:textColor="#9E9189"
-                    android:textSize="14sp"
-                    tools:ignore="HardcodedText" />
+                    android:orientation="vertical">
 
-                <TextView
-                    android:id="@+id/cart_text_total"
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/lx_total"
+                        android:textAppearance="@style/TextAppearance.Luxara.BodySmall" />
+
+                    <TextView
+                        android:id="@+id/cart_text_total"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/TextAppearance.Luxara.PriceLarge" />
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/cart_btn_proceed"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:fontFamily="serif"
-                    android:text="LKR 0.00"
-                    android:textColor="#1A1A1A"
-                    android:textSize="18sp"
-                    android:textStyle="bold"
-                    tools:ignore="HardcodedText" />
+                    android:minWidth="168dp"
+                    android:text="@string/lx_checkout"
+                    app:icon="@drawable/lx_ic_arrow_forward"
+                    app:iconGravity="textEnd"
+                    app:iconPadding="10dp"
+                    app:iconSize="18dp" />
             </LinearLayout>
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/cart_btn_proceed"
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:layout_marginTop="12dp"
-                android:background="@drawable/btn_checkout_bg"
-                android:fontFamily="serif"
-                android:text="Proceed to Shipping"
-                android:textAllCaps="false"
-                android:textColor="#FFFFFF"
-                android:textSize="15sp"
-                android:textStyle="bold"
-                app:backgroundTint="@null"
-                tools:ignore="HardcodedText" />
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="13dp"
+                    android:layout_height="13dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/lx_ic_lock"
+                    app:tint="@color/lx_muted" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:text="@string/lx_secure_checkout"
+                    android:textAppearance="@style/TextAppearance.Luxara.BodySmall"
+                    android:textSize="11.5sp" />
+            </LinearLayout>
         </LinearLayout>
-    </com.google.android.material.card.MaterialCardView>
-</LinearLayout>
+    </LinearLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/cartEmpty"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:visibility="gone">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <include
+                android:id="@+id/cart_empty_state"
+                layout="@layout/view_empty_state"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center" />
+        </FrameLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <com.google.android.material.progressindicator.CircularProgressIndicator
+        android:id="@+id/cart_loading"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:indeterminate="true" />
+</FrameLayout>

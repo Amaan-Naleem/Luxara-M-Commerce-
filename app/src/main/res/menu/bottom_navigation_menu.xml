@@ -1,34 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
-
     <item
         android:id="@+id/bottom_nav_home"
-        android:icon="@drawable/ic_nav_home"
-        android:title="@string/bottom_nav_home_title"
-        android:contentDescription="Navigate to Home" />
-
+        android:icon="@drawable/lx_ic_home"
+        android:title="@string/bottom_nav_home_title" />
     <item
         android:id="@+id/bottom_nav_categories"
-        android:icon="@drawable/ic_nav_categories"
-        android:title="@string/bottom_nav_category_title"
-        android:contentDescription="Browse Categories" />
-
+        android:icon="@drawable/lx_ic_grid"
+        android:title="@string/bottom_nav_category_title" />
     <item
         android:id="@+id/bottom_nav_wishlist"
-        android:icon="@drawable/ic_nav_wishlist"
-        android:title="@string/bottom_nav_wishlist_title"
-        android:contentDescription="View Wishlist" />
-
+        android:icon="@drawable/lx_ic_heart"
+        android:title="@string/bottom_nav_wishlist_title" />
     <item
         android:id="@+id/bottom_nav_cart"
-        android:icon="@drawable/ic_nav_cart"
-        android:title="@string/bottom_nav_cart_title"
-        android:contentDescription="View Shopping Cart" />
-
+        android:icon="@drawable/lx_ic_bag"
+        android:title="@string/bottom_nav_cart_title" />
     <item
         android:id="@+id/bottom_nav_profile"
-        android:icon="@drawable/ic_nav_profile"
-        android:title="@string/bottom_nav_profile_title"
-        android:contentDescription="View Profile" />
-
+        android:icon="@drawable/lx_ic_user"
+        android:title="@string/bottom_nav_profile_title" />
 </menu>

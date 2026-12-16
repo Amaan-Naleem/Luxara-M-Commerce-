@@ -1,59 +1,82 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- ═══════════════ APP THEME ═══════════════ -->
     <style name="Theme.Luxara" parent="Theme.Material3.Light.NoActionBar">
-        <item name="colorPrimary">@color/md_theme_primary</item>
-        <item name="colorOnPrimary">@color/md_theme_onPrimary</item>
-        <item name="colorPrimaryContainer">@color/md_theme_primaryContainer</item>
-        <item name="colorOnPrimaryContainer">@color/md_theme_onPrimaryContainer</item>
-        <item name="colorSecondary">@color/md_theme_secondary</item>
-        <item name="colorOnSecondary">@color/md_theme_onSecondary</item>
-        <item name="colorSecondaryContainer">@color/md_theme_secondaryContainer</item>
-        <item name="colorOnSecondaryContainer">@color/md_theme_onSecondaryContainer</item>
-        <item name="colorTertiary">@color/md_theme_tertiary</item>
-        <item name="colorOnTertiary">@color/md_theme_onTertiary</item>
-        <item name="colorTertiaryContainer">@color/md_theme_tertiaryContainer</item>
-        <item name="colorOnTertiaryContainer">@color/md_theme_onTertiaryContainer</item>
-        <item name="colorError">@color/md_theme_error</item>
-        <item name="colorOnError">@color/md_theme_onError</item>
-        <item name="colorErrorContainer">@color/md_theme_errorContainer</item>
-        <item name="colorOnErrorContainer">@color/md_theme_onErrorContainer</item>
-        <item name="android:colorBackground">@color/md_theme_background</item>
-        <item name="colorOnBackground">@color/md_theme_onBackground</item>
-        <item name="colorSurface">@color/md_theme_surface</item>
-        <item name="colorOnSurface">@color/md_theme_onSurface</item>
-        <item name="colorSurfaceVariant">@color/md_theme_surfaceVariant</item>
-        <item name="colorOnSurfaceVariant">@color/md_theme_onSurfaceVariant</item>
-        <item name="colorOutline">@color/md_theme_outline</item>
-        <item name="colorOutlineVariant">@color/md_theme_outlineVariant</item>
-        <item name="colorSurfaceInverse">@color/md_theme_inverseSurface</item>
-        <item name="colorOnSurfaceInverse">@color/md_theme_inverseOnSurface</item>
-        <item name="colorPrimaryInverse">@color/md_theme_inversePrimary</item>
-        <item name="colorPrimaryFixed">@color/md_theme_primaryFixed</item>
-        <item name="colorOnPrimaryFixed">@color/md_theme_onPrimaryFixed</item>
-        <item name="colorPrimaryFixedDim">@color/md_theme_primaryFixedDim</item>
-        <item name="colorOnPrimaryFixedVariant">@color/md_theme_onPrimaryFixedVariant</item>
-        <item name="colorSecondaryFixed">@color/md_theme_secondaryFixed</item>
-        <item name="colorOnSecondaryFixed">@color/md_theme_onSecondaryFixed</item>
-        <item name="colorSecondaryFixedDim">@color/md_theme_secondaryFixedDim</item>
-        <item name="colorOnSecondaryFixedVariant">@color/md_theme_onSecondaryFixedVariant</item>
-        <item name="colorTertiaryFixed">@color/md_theme_tertiaryFixed</item>
-        <item name="colorOnTertiaryFixed">@color/md_theme_onTertiaryFixed</item>
-        <item name="colorTertiaryFixedDim">@color/md_theme_tertiaryFixedDim</item>
-        <item name="colorOnTertiaryFixedVariant">@color/md_theme_onTertiaryFixedVariant</item>
-        <item name="colorSurfaceDim">@color/md_theme_surfaceDim</item>
-        <item name="colorSurfaceBright">@color/md_theme_surfaceBright</item>
-        <item name="colorSurfaceContainerLowest">@color/md_theme_surfaceContainerLowest</item>
-        <item name="colorSurfaceContainerLow">@color/md_theme_surfaceContainerLow</item>
-        <item name="colorSurfaceContainer">@color/md_theme_surfaceContainer</item>
-        <item name="colorSurfaceContainerHigh">@color/md_theme_surfaceContainerHigh</item>
-        <item name="colorSurfaceContainerHighest">@color/md_theme_surfaceContainerHighest</item>
+        <item name="colorPrimary">@color/lx_ink</item>
+        <item name="colorOnPrimary">@color/lx_white</item>
+        <item name="colorPrimaryContainer">@color/lx_gold_soft</item>
+        <item name="colorOnPrimaryContainer">@color/lx_ink</item>
+        <item name="colorSecondary">@color/lx_gold</item>
+        <item name="colorOnSecondary">@color/lx_white</item>
+        <item name="colorSecondaryContainer">@color/lx_gold_soft</item>
+        <item name="colorOnSecondaryContainer">@color/lx_ink</item>
+        <item name="colorTertiary">@color/lx_gold_dark</item>
+        <item name="colorOnTertiary">@color/lx_white</item>
+        <item name="colorError">@color/lx_danger</item>
+        <item name="colorOnError">@color/lx_white</item>
+        <item name="colorErrorContainer">@color/lx_danger_soft</item>
+        <item name="colorOnErrorContainer">@color/lx_danger</item>
+        <item name="android:colorBackground">@color/lx_bg</item>
+        <item name="colorOnBackground">@color/lx_ink</item>
+        <item name="colorSurface">@color/lx_surface</item>
+        <item name="colorOnSurface">@color/lx_ink</item>
+        <item name="colorSurfaceVariant">@color/lx_surface_2</item>
+        <item name="colorOnSurfaceVariant">@color/lx_muted</item>
+        <item name="colorOutline">@color/lx_line_strong</item>
+        <item name="colorOutlineVariant">@color/lx_line</item>
+        <item name="colorSurfaceInverse">@color/lx_ink</item>
+        <item name="colorOnSurfaceInverse">@color/lx_on_noir</item>
+        <item name="colorPrimaryInverse">@color/lx_gold_light</item>
+        <item name="colorSurfaceContainerLowest">@color/lx_surface</item>
+        <item name="colorSurfaceContainerLow">@color/lx_surface</item>
+        <item name="colorSurfaceContainer">@color/lx_surface</item>
+        <item name="colorSurfaceContainerHigh">@color/lx_surface</item>
+        <item name="colorSurfaceContainerHighest">@color/lx_surface_2</item>
+        <item name="colorControlActivated">@color/lx_ink</item>
+        <item name="colorControlHighlight">@color/lx_ripple_dark</item>
 
+        <item name="android:fontFamily">@font/jakarta_regular</item>
+        <item name="fontFamily">@font/jakarta_regular</item>
+        <item name="android:textColorPrimary">@color/lx_ink</item>
+        <item name="android:textColorSecondary">@color/lx_muted</item>
+        <item name="android:textColorHint">@color/lx_hint</item>
+        <item name="android:textColorHighlight">@color/lx_gold_light</item>
+
+        <item name="android:windowBackground">@color/lx_bg</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:forceDarkAllowed" tools:targetApi="q">false</item>
+
+        <item name="materialButtonStyle">@style/Widget.Luxara.Button</item>
+        <item name="materialButtonOutlinedStyle">@style/Widget.Luxara.Button.Outlined</item>
+        <item name="borderlessButtonStyle">@style/Widget.Luxara.Button.Text</item>
+        <item name="textInputStyle">@style/Widget.Luxara.TextInput</item>
+        <item name="chipStyle">@style/Widget.Luxara.Chip</item>
+        <item name="materialCardViewStyle">@style/Widget.Luxara.Card</item>
+        <item name="materialSwitchStyle">@style/Widget.Luxara.Switch</item>
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.Luxara.BottomSheetDialog</item>
+        <item name="snackbarStyle">@style/Widget.Luxara.Snackbar</item>
+        <item name="snackbarTextViewStyle">@style/Widget.Luxara.Snackbar.Text</item>
+        <item name="snackbarButtonStyle">@style/Widget.Luxara.Snackbar.Button</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.Luxara.Dialog</item>
+        <item name="circularProgressIndicatorStyle">@style/Widget.Luxara.Progress</item>
     </style>
 
-    <style name="Theme.Luxara.FullScreen" parent="Theme.Luxara">
-        <item name="android:windowFullscreen">true</item>
+    <!-- Kept for compatibility; Main now uses the standard edge-to-edge theme -->
+    <style name="Theme.Luxara.FullScreen" parent="Theme.Luxara" />
+
+    <style name="Theme.Luxara.Splash" parent="Theme.Luxara">
+        <item name="android:windowBackground">@color/lx_noir</item>
+        <item name="android:windowLightStatusBar">false</item>
     </style>
 
+    <style name="Theme.Luxara.Auth" parent="Theme.Luxara">
+        <item name="android:windowBackground">@color/lx_noir</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <!-- ═══════════════ SHAPES ═══════════════ -->
     <style name="CircleAppearance">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">50%</item>
@@ -65,5 +88,317 @@
         <item name="cornerSizeTopRight">20dp</item>
         <item name="cornerSizeBottomLeft">0dp</item>
         <item name="cornerSizeBottomRight">0dp</item>
+    </style>
+
+    <style name="ShapeAppearance.Luxara.Image" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">16dp</item>
+    </style>
+
+    <style name="ShapeAppearance.Luxara.ImageSmall" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">12dp</item>
+    </style>
+
+    <style name="ShapeAppearance.Luxara.Hero" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">22dp</item>
+    </style>
+
+    <style name="ShapeAppearance.Luxara.Sheet" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">28dp</item>
+        <item name="cornerSizeTopRight">28dp</item>
+        <item name="cornerSizeBottomLeft">0dp</item>
+        <item name="cornerSizeBottomRight">0dp</item>
+    </style>
+
+    <!-- ═══════════════ TYPOGRAPHY ═══════════════ -->
+    <style name="TextAppearance.Luxara.Display" parent="TextAppearance.Material3.HeadlineLarge">
+        <item name="android:fontFamily">@font/playfair_semibold</item>
+        <item name="fontFamily">@font/playfair_semibold</item>
+        <item name="android:textSize">30sp</item>
+        <item name="android:textColor">@color/lx_ink</item>
+        <item name="android:letterSpacing">-0.01</item>
+        <item name="android:lineSpacingExtra">2sp</item>
+    </style>
+
+    <style name="TextAppearance.Luxara.Headline" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:fontFamily">@font/playfair_semibold</item>
+        <item name="fontFamily">@font/playfair_semibold</item>
+        <item name="android:textSize">24sp</item>
+        <item name="android:textColor">@color/lx_ink</item>
+    </style>
+
+    <style name="TextAppearance.Luxara.HeadlineItalic" parent="TextAppearance.Luxara.Headline">
+        <item name="android:fontFamily">@font/playfair_italic</item>
+        <item name="fontFamily">@font/playfair_italic</item>
+    </style>
+
+    <style name="TextAppearance.Luxara.Title" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:fontFamily">@font/jakarta_bold</item>
+        <item name="fontFamily">@font/jakarta_bold</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textColor">@color/lx_ink</item>
+    </style>
+
+    <style name="TextAppearance.Luxara.TitleSmall" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:fontFamily">@font/jakarta_semibold</item>
+        <item name="fontFamily">@font/jakarta_semibold</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/lx_ink</item>
+    </style>
+
+    <style name="TextAppearance.Luxara.Body" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:fontFamily">@font/jakarta_regular</item>
+        <item name="fontFamily">@font/jakarta_regular</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/lx_ink_2</item>
+        <item name="android:lineSpacingExtra">4sp</item>
+    </style>
+
+    <style name="TextAppearance.Luxara.BodySmall" parent="TextAppearance.Material3.BodySmall">
+        <item name="android:fontFamily">@font/jakarta_regular</item>
+        <item name="fontFamily">@font/jakarta_regular</item>
+        <item name="android:textSize">12.5sp</item>
+        <item name="android:textColor">@color/lx_muted</item>
+    </style>
+
+    <style name="TextAppearance.Luxara.Label" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:fontFamily">@font/jakarta_semibold</item>
+        <item name="fontFamily">@font/jakarta_semibold</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">@color/lx_ink</item>
+    </style>
+
+    <style name="TextAppearance.Luxara.Overline" parent="TextAppearance.Material3.LabelSmall">
+        <item name="android:fontFamily">@font/jakarta_bold</item>
+        <item name="fontFamily">@font/jakarta_bold</item>
+        <item name="android:textSize">10.5sp</item>
+        <item name="android:letterSpacing">0.18</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textColor">@color/lx_gold</item>
+    </style>
+
+    <style name="TextAppearance.Luxara.Price" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:fontFamily">@font/jakarta_extrabold</item>
+        <item name="fontFamily">@font/jakarta_extrabold</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/lx_ink</item>
+    </style>
+
+    <style name="TextAppearance.Luxara.PriceLarge" parent="TextAppearance.Luxara.Price">
+        <item name="android:textSize">22sp</item>
+    </style>
+
+    <style name="TextAppearance.Luxara.Button" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:fontFamily">@font/jakarta_bold</item>
+        <item name="fontFamily">@font/jakarta_bold</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:letterSpacing">0.02</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <style name="TextAppearance.Luxara.Wordmark" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:fontFamily">@font/playfair_semibold</item>
+        <item name="fontFamily">@font/playfair_semibold</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:letterSpacing">0.32</item>
+        <item name="android:textColor">@color/lx_ink</item>
+    </style>
+
+    <style name="TextAppearance.Luxara.NavLabel" parent="TextAppearance.Material3.LabelSmall">
+        <item name="android:fontFamily">@font/jakarta_semibold</item>
+        <item name="fontFamily">@font/jakarta_semibold</item>
+        <item name="android:textSize">11sp</item>
+    </style>
+
+    <!-- ═══════════════ WIDGETS ═══════════════ -->
+    <style name="Widget.Luxara.Button" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/lx_sel_button_filled_bg</item>
+        <item name="android:textColor">@color/lx_sel_button_filled_text</item>
+        <item name="iconTint">@color/lx_sel_button_filled_text</item>
+        <item name="android:textAppearance">@style/TextAppearance.Luxara.Button</item>
+        <item name="cornerRadius">14dp</item>
+        <item name="android:minHeight">54dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="rippleColor">@color/lx_ripple_light</item>
+        <item name="android:paddingStart">20dp</item>
+        <item name="android:paddingEnd">20dp</item>
+    </style>
+
+    <style name="Widget.Luxara.Button.Gold">
+        <item name="backgroundTint">@color/lx_gold</item>
+    </style>
+
+    <style name="Widget.Luxara.Button.Light">
+        <item name="backgroundTint">@color/lx_white</item>
+        <item name="android:textColor">@color/lx_ink</item>
+        <item name="iconTint">@color/lx_ink</item>
+        <item name="rippleColor">@color/lx_ripple_dark</item>
+    </style>
+
+    <style name="Widget.Luxara.Button.Small">
+        <item name="android:minHeight">40dp</item>
+        <item name="cornerRadius">20dp</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+
+    <style name="Widget.Luxara.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="strokeColor">@color/lx_sel_button_outline_stroke</item>
+        <item name="strokeWidth">1.5dp</item>
+        <item name="android:textColor">@color/lx_ink</item>
+        <item name="iconTint">@color/lx_ink</item>
+        <item name="android:textAppearance">@style/TextAppearance.Luxara.Button</item>
+        <item name="cornerRadius">14dp</item>
+        <item name="android:minHeight">54dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="rippleColor">@color/lx_ripple_dark</item>
+    </style>
+
+    <style name="Widget.Luxara.Button.Text" parent="Widget.Material3.Button.TextButton">
+        <item name="android:textColor">@color/lx_ink</item>
+        <item name="iconTint">@color/lx_ink</item>
+        <item name="android:textAppearance">@style/TextAppearance.Luxara.Label</item>
+        <item name="rippleColor">@color/lx_ripple_dark</item>
+    </style>
+
+    <style name="Widget.Luxara.Button.Text.Gold">
+        <item name="android:textColor">@color/lx_gold_dark</item>
+        <item name="iconTint">@color/lx_gold_dark</item>
+    </style>
+
+    <style name="Widget.Luxara.TextInput" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">14dp</item>
+        <item name="boxCornerRadiusTopEnd">14dp</item>
+        <item name="boxCornerRadiusBottomStart">14dp</item>
+        <item name="boxCornerRadiusBottomEnd">14dp</item>
+        <item name="boxStrokeColor">@color/lx_sel_input_stroke</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="boxStrokeWidthFocused">1.6dp</item>
+        <item name="boxBackgroundColor">@color/lx_surface</item>
+        <item name="hintTextColor">@color/lx_ink</item>
+        <item name="android:textColorHint">@color/lx_muted</item>
+        <item name="startIconTint">@color/lx_muted</item>
+        <item name="endIconTint">@color/lx_muted</item>
+        <item name="errorTextColor">@color/lx_danger</item>
+        <item name="boxStrokeErrorColor">@color/lx_danger</item>
+        <item name="hintTextAppearance">@style/TextAppearance.Luxara.BodySmall</item>
+    </style>
+
+    <style name="Widget.Luxara.Chip" parent="Widget.Material3.Chip.Filter">
+        <item name="chipBackgroundColor">@color/lx_sel_chip_bg</item>
+        <item name="android:textColor">@color/lx_sel_chip_text</item>
+        <item name="chipStrokeColor">@color/lx_sel_chip_stroke</item>
+        <item name="chipStrokeWidth">1dp</item>
+        <item name="chipCornerRadius">20dp</item>
+        <item name="chipMinHeight">38dp</item>
+        <item name="checkedIconVisible">false</item>
+        <item name="chipIconVisible">false</item>
+        <item name="android:textAppearance">@style/TextAppearance.Luxara.Label</item>
+        <item name="chipStartPadding">10dp</item>
+        <item name="chipEndPadding">10dp</item>
+        <item name="rippleColor">@color/lx_ripple_dark</item>
+    </style>
+
+    <style name="Widget.Luxara.Card" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">@color/lx_surface</item>
+        <item name="cardCornerRadius">18dp</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeColor">@color/lx_line</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="rippleColor">@color/lx_ripple_dark</item>
+    </style>
+
+    <style name="Widget.Luxara.Card.Flat">
+        <item name="strokeWidth">0dp</item>
+        <item name="cardBackgroundColor">@color/lx_transparent</item>
+    </style>
+
+    <style name="Widget.Luxara.Switch" parent="Widget.Material3.CompoundButton.MaterialSwitch">
+        <item name="trackTint">@color/lx_sel_switch_track</item>
+        <item name="thumbTint">@color/lx_sel_switch_thumb</item>
+        <item name="trackDecorationTint">@color/lx_transparent</item>
+    </style>
+
+    <style name="Widget.Luxara.BottomNav" parent="Widget.Material3.BottomNavigationView">
+        <item name="itemIconTint">@color/lx_sel_nav_item</item>
+        <item name="itemTextColor">@color/lx_sel_nav_item</item>
+        <item name="itemActiveIndicatorStyle">@style/Widget.Luxara.BottomNav.Indicator</item>
+        <item name="itemTextAppearanceActive">@style/TextAppearance.Luxara.NavLabel</item>
+        <item name="itemTextAppearanceInactive">@style/TextAppearance.Luxara.NavLabel</item>
+        <item name="labelVisibilityMode">labeled</item>
+        <item name="android:elevation">0dp</item>
+        <item name="elevation">0dp</item>
+    </style>
+
+    <style name="Widget.Luxara.BottomNav.Indicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/lx_gold_soft</item>
+    </style>
+
+    <style name="Widget.Luxara.Snackbar" parent="Widget.Material3.Snackbar">
+        <item name="backgroundTint">@color/lx_ink</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.Luxara.ImageSmall</item>
+    </style>
+
+    <style name="Widget.Luxara.Snackbar.Text" parent="Widget.Material3.Snackbar.TextView">
+        <item name="android:textColor">@color/lx_on_noir</item>
+        <item name="android:fontFamily">@font/jakarta_medium</item>
+    </style>
+
+    <style name="Widget.Luxara.Snackbar.Button" parent="Widget.Material3.Button.TextButton.Snackbar">
+        <item name="android:textColor">@color/lx_gold_light</item>
+        <item name="android:fontFamily">@font/jakarta_bold</item>
+    </style>
+
+    <style name="Widget.Luxara.Progress" parent="Widget.Material3.CircularProgressIndicator">
+        <item name="indicatorColor">@color/lx_ink</item>
+        <item name="trackColor">@color/lx_transparent</item>
+    </style>
+
+    <style name="ThemeOverlay.Luxara.BottomSheetDialog" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Widget.Luxara.BottomSheet</item>
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@color/lx_surface</item>
+        <item name="enableEdgeToEdge">true</item>
+    </style>
+
+    <style name="Widget.Luxara.BottomSheet" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="backgroundTint">@color/lx_surface</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.Luxara.Sheet</item>
+    </style>
+
+    <style name="ThemeOverlay.Luxara.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorPrimary">@color/lx_ink</item>
+        <item name="colorSurface">@color/lx_surface</item>
+        <item name="colorSurfaceContainerHigh">@color/lx_surface</item>
+        <item name="android:fontFamily">@font/jakarta_regular</item>
+        <item name="materialAlertDialogTitleTextStyle">@style/Widget.Luxara.DialogTitle</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Widget.Luxara.Button.Text</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Widget.Luxara.Button.Text</item>
+    </style>
+
+    <style name="Widget.Luxara.DialogTitle" parent="MaterialAlertDialog.Material3.Title.Text">
+        <item name="android:fontFamily">@font/playfair_semibold</item>
+        <item name="android:textColor">@color/lx_ink</item>
+    </style>
+
+    <style name="Widget.Luxara.PayChip" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginEnd">6dp</item>
+        <item name="android:background">@drawable/bg_lx_field_sand</item>
+        <item name="android:paddingStart">10dp</item>
+        <item name="android:paddingEnd">10dp</item>
+        <item name="android:paddingTop">5dp</item>
+        <item name="android:paddingBottom">5dp</item>
+        <item name="android:fontFamily">@font/jakarta_bold</item>
+        <item name="android:textColor">@color/lx_ink_2</item>
+        <item name="android:textSize">10.5sp</item>
     </style>
 </resources>

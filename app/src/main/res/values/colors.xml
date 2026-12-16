@@ -201,4 +201,41 @@
         <color name="luxury_ripple_gold">#40C9A96E</color>
 
 
+
+    <!-- ═══════════ LUXARA 2.0 DESIGN SYSTEM ═══════════ -->
+    <color name="lx_bg">#FAF7F2</color>
+    <color name="lx_surface">#FFFFFF</color>
+    <color name="lx_surface_2">#F3EEE6</color>
+    <color name="lx_surface_3">#EAE3D8</color>
+    <color name="lx_ink">#16120F</color>
+    <color name="lx_ink_2">#3D3631</color>
+    <color name="lx_muted">#8C837A</color>
+    <color name="lx_hint">#B3AA9F</color>
+    <color name="lx_line">#E8E1D6</color>
+    <color name="lx_line_strong">#D6CCBD</color>
+    <color name="lx_gold">#B08A4E</color>
+    <color name="lx_gold_dark">#8E6C36</color>
+    <color name="lx_gold_light">#E8D2A6</color>
+    <color name="lx_gold_soft">#F5ECDC</color>
+    <color name="lx_noir">#14110F</color>
+    <color name="lx_noir_2">#2A231F</color>
+    <color name="lx_on_noir">#F6F0E6</color>
+    <color name="lx_on_noir_muted">#A89D90</color>
+    <color name="lx_success">#2F7D5B</color>
+    <color name="lx_success_soft">#E3F1EA</color>
+    <color name="lx_danger">#C0412F</color>
+    <color name="lx_danger_soft">#FBE9E5</color>
+    <color name="lx_warning">#A66A12</color>
+    <color name="lx_warning_soft">#FBF0DC</color>
+    <color name="lx_info">#3B5B8C</color>
+    <color name="lx_info_soft">#E6EDF7</color>
+    <color name="lx_white">#FFFFFF</color>
+    <color name="lx_white_90">#E6FFFFFF</color>
+    <color name="lx_white_70">#B3FFFFFF</color>
+    <color name="lx_white_20">#33FFFFFF</color>
+    <color name="lx_black_40">#66000000</color>
+    <color name="lx_black_08">#14000000</color>
+    <color name="lx_transparent">#00000000</color>
+    <color name="lx_ripple_dark">#1F16120F</color>
+    <color name="lx_ripple_light">#33FFFFFF</color>
 </resources>

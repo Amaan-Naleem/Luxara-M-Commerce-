@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:paddingStart="14dp">
+
+    <LinearLayout
+        android:layout_width="164dp"
+        android:layout_height="wrap_content"
+        android:layout_margin="6dp"
+        android:orientation="vertical">
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="210dp"
+            android:background="@drawable/bg_lx_skeleton" />
+
+        <View
+            android:layout_width="48dp"
+            android:layout_height="10dp"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_lx_skeleton_round" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="12dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_lx_skeleton_round" />
+
+        <View
+            android:layout_width="72dp"
+            android:layout_height="14dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_lx_skeleton_round" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="164dp"
+        android:layout_height="wrap_content"
+        android:layout_margin="6dp"
+        android:orientation="vertical">
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="210dp"
+            android:background="@drawable/bg_lx_skeleton" />
+
+        <View
+            android:layout_width="48dp"
+            android:layout_height="10dp"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_lx_skeleton_round" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="12dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_lx_skeleton_round" />
+
+        <View
+            android:layout_width="72dp"
+            android:layout_height="14dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_lx_skeleton_round" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="164dp"
+        android:layout_height="wrap_content"
+        android:layout_margin="6dp"
+        android:orientation="vertical">
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="210dp"
+            android:background="@drawable/bg_lx_skeleton" />
+
+        <View
+            android:layout_width="48dp"
+            android:layout_height="10dp"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_lx_skeleton_round" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="12dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_lx_skeleton_round" />
+
+        <View
+            android:layout_width="72dp"
+            android:layout_height="14dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_lx_skeleton_round" />
+    </LinearLayout>
+
+</LinearLayout>

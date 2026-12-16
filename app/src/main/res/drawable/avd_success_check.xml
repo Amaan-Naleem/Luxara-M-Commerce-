@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="96dp" android:height="96dp"
+            android:viewportWidth="96" android:viewportHeight="96">
+            <path
+                android:name="ring"
+                android:pathData="M48,6 A42,42 0 1,1 47.99,6"
+                android:strokeColor="#FF2F7D5B"
+                android:strokeWidth="3"
+                android:strokeLineCap="round"
+                android:trimPathEnd="0"
+                android:fillColor="#00000000" />
+            <path
+                android:name="tick"
+                android:pathData="M31,49 L43,61 L66,37"
+                android:strokeColor="#FF2F7D5B"
+                android:strokeWidth="5"
+                android:strokeLineCap="round"
+                android:strokeLineJoin="round"
+                android:trimPathEnd="0"
+                android:fillColor="#00000000" />
+        </vector>
+    </aapt:attr>
+    <target android:name="ring">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="700"
+                android:interpolator="@android:interpolator/fast_out_slow_in"
+                android:propertyName="trimPathEnd"
+                android:valueFrom="0"
+                android:valueTo="1"
+                android:valueType="floatType" />
+        </aapt:attr>
+    </target>
+    <target android:name="tick">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="450"
+                android:startOffset="550"
+                android:interpolator="@android:interpolator/fast_out_slow_in"
+                android:propertyName="trimPathEnd"
+                android:valueFrom="0"
+                android:valueTo="1"
+                android:valueType="floatType" />
+        </aapt:attr>
+    </target>
+</animated-vector>
